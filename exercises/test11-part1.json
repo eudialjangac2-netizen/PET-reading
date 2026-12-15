@@ -1,0 +1,142 @@
+{
+  "id": "test11-part1",
+  "partType": "part1",
+  "exerciseName": "Test 11 - Part 1",
+  "webhookUrl": "https://script.google.com/macros/s/AKfycbwriNrQ7B7sLQqb5pOIGkFk8mOsrOmS1aAvZJ4m6jS3VWreAtcG_x2d6ToSnOF8mdmfrg/exec",
+  "correctAnswers": {
+    "1": "B",
+    "2": "B",
+    "3": "C",
+    "4": "A",
+    "5": "B"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "promptQuestion": "",
+      "leftContentHTML": "<div style='border:1px solid #a8adb0;border-radius:8px;background:#e9ecee;max-width:340px;margin:auto;overflow:hidden;'><div style='background:#66717a;color:white;font-weight:800;padding:10px 14px;'>EMAIL</div><div style='padding:14px;color:#252525;line-height:1.45;'><div><strong>To:</strong> 1st year students</div><div><strong>From:</strong> Mrs Liao</div><div style='background:white;padding:12px;margin-top:12px;'>This is to remind you that your essays are due on 31st May. After this date, students will not be allowed to take the final exam in June.</div></div></div>",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Students must write their essays between the end of May and the end of June."
+        },
+        {
+          "letter": "B",
+          "text": "Students can take the June exam as long as they send their essays to the teacher on time."
+        },
+        {
+          "letter": "C",
+          "text": "If students forget to give the teacher their essays they’ll be able to take the exam in June."
+        }
+      ],
+      "hint": "💡 ‘Due on 31st May’ nói về hạn nộp hay thời gian bắt đầu viết? Điều gì xảy ra nếu học sinh nộp bài sau ngày đó?"
+    },
+    {
+      "id": 2,
+      "promptQuestion": "",
+      "leftContentHTML": "<div style='border:8px solid #4a4a4a;border-radius:18px;background:#f0f3f2;max-width:320px;margin:auto;overflow:hidden;'><div style='background:#285c59;color:#fff;padding:9px 12px;font-size:13px;font-weight:700;'>Messages</div><div style='background:#d9edc9;color:#202820;margin:10px;padding:12px;border-radius:12px;line-height:1.45;'>Luke, I have a History test tomorrow so I need you to bring back the book I lent you as soon as possible. I’m at home until 5. Anna</div></div>",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Anna is going to pick up her book from Luke’s home at 5."
+        },
+        {
+          "letter": "B",
+          "text": "Luke has to return the book he borrowed from Anna."
+        },
+        {
+          "letter": "C",
+          "text": "Anna wants Luke to lend her his History book this afternoon."
+        }
+      ],
+      "hint": "💡 Trong ‘the book I lent you’, ‘I’ và ‘you’ chỉ ai? Phân biệt người cho mượn với người mượn và chú ý ‘bring back’."
+    },
+    {
+      "id": 3,
+      "promptQuestion": "",
+      "leftContentHTML": "<div style='border:2px solid #f1a049;padding:20px 16px;border-radius:8px;background:#f1a049;color:#292929;text-align:center;font-size:19px;font-weight:700;line-height:1.4;max-width:340px;margin:auto;'>SCHOOL NOTICE<br>For security reasons<br>parents are not allowed<br>to park in the staff<br>car park</div>",
+      "options": [
+        {
+          "letter": "A",
+          "text": "It is dangerous for parents to be in this staff car park."
+        },
+        {
+          "letter": "B",
+          "text": "Staff cannot park cars for parents."
+        },
+        {
+          "letter": "C",
+          "text": "Parents must park their cars somewhere else."
+        }
+      ],
+      "hint": "💡 Tách phần nêu lý do ‘for security reasons’ khỏi quy định chính. Ai không được phép làm gì, ở đâu?"
+    },
+    {
+      "id": 4,
+      "promptQuestion": "",
+      "leftContentHTML": "<div style='border:2px solid #398b4a;padding:20px 16px;border-radius:8px;background:#398b4a;color:#ffffff;text-align:center;font-size:19px;font-weight:700;line-height:1.4;max-width:340px;margin:auto;'>How to save a file:<br>drag and drop into folder<br>and wait until download<br>is over to click it open</div>",
+      "options": [
+        {
+          "letter": "A",
+          "text": "You must move a file into a folder to save it."
+        },
+        {
+          "letter": "B",
+          "text": "To open a file, open the ‘download’ folder."
+        },
+        {
+          "letter": "C",
+          "text": "Open the folder with a click to drag and drop the file."
+        }
+      ],
+      "hint": "💡 Đọc tiêu đề để xác định mục đích. Hành động nào diễn ra trước, và hành động ‘click it open’ diễn ra khi nào?"
+    },
+    {
+      "id": 5,
+      "promptQuestion": "This sign",
+      "leftContentHTML": "<div style='border:2px solid #ffe267;padding:20px 16px;border-radius:8px;background:#ffe267;color:#292929;text-align:center;font-size:19px;font-weight:700;line-height:1.4;max-width:340px;margin:auto;'>Please do not feed<br>the animals as it makes them<br>ill. If you are caught doing so,<br>you will be asked to leave.</div>",
+      "options": [
+        {
+          "letter": "A",
+          "text": "explains to visitors how to feed the animals."
+        },
+        {
+          "letter": "B",
+          "text": "warns visitors not to give the animals anything to eat."
+        },
+        {
+          "letter": "C",
+          "text": "tells visitors they cannot stay in the zoo if they are eating."
+        }
+      ],
+      "hint": "💡 Chú ý ‘do not feed’ và xác định ‘doing so’ thay cho hành động nào. Ai ăn và ai có thể bị yêu cầu rời đi?"
+    }
+  ],
+  "explanation": [
+    {
+      "q": 1,
+      "ans": "B",
+      "key": "B đúng vì ‘essays are due on 31st May’ cho biết hạn nộp bài; sau ngày đó học sinh ‘will not be allowed to take the final exam’. ‘As long as’ = miễn là, diễn đạt điều kiện nộp đúng hạn để được dự thi. A sai vì cuối tháng 5 là hạn nộp, không phải thời điểm bắt đầu viết. C sai vì bỏ quên việc nộp bài sẽ khiến học sinh không được dự thi, trái với ‘they’ll be able to’."
+    },
+    {
+      "q": 2,
+      "ans": "B",
+      "key": "B đúng vì Anna đã ‘lent you’ (cho Luke mượn) sách và cần Luke ‘bring back’ (return) cuốn sách. Luke là người borrowed the book from Anna. A sai vì Anna yêu cầu Luke mang sách trả, không nói sẽ đến nhà Luke lúc 5; ‘until 5’ là thời gian Anna ở nhà. C sai vì cuốn sách vốn là sách Anna đã cho Luke mượn, không phải sách của Luke mà Anna muốn mượn."
+    },
+    {
+      "q": 3,
+      "ans": "C",
+      "key": "C đúng vì ‘parents are not allowed to park in the staff car park’ cấm phụ huynh đỗ xe ở bãi dành cho nhân viên; họ phải đỗ ở nơi khác nếu cần đỗ xe. A sai vì lý do an ninh không có nghĩa biển nói phụ huynh gặp nguy hiểm khi có mặt ở bãi xe. B sai vì đối tượng bị cấm đỗ xe là parents, không phải staff; biển không nói nhân viên đỗ xe hộ phụ huynh."
+    },
+    {
+      "q": 4,
+      "ans": "A",
+      "key": "A đúng vì ‘drag and drop into folder’ nghĩa là kéo và thả, tức di chuyển file vào thư mục để lưu. B sai vì ‘download’ chỉ quá trình tải xuống cần hoàn tất, không phải tên một thư mục được yêu cầu mở. C sai vì hướng dẫn nói kéo thả trước, đợi tải xong rồi bấm mở file; không yêu cầu bấm mở thư mục trước khi kéo thả."
+    },
+    {
+      "q": 5,
+      "ans": "B",
+      "key": "B đúng vì ‘do not feed the animals’ nghĩa là không cho động vật ăn; biển còn cảnh báo khách có thể bị yêu cầu rời đi nếu bị phát hiện làm vậy. A sai vì biển cấm, không hướng dẫn cách cho ăn. C sai vì ‘doing so’ thay cho việc khách cho động vật ăn, không phải việc khách tự ăn thức ăn."
+    }
+  ]
+}
