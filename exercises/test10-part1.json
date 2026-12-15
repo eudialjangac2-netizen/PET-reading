@@ -1,0 +1,142 @@
+{
+  "id": "test10-part1",
+  "partType": "part1",
+  "exerciseName": "Test 10 - Part 1",
+  "webhookUrl": "https://script.google.com/macros/s/AKfycbwriNrQ7B7sLQqb5pOIGkFk8mOsrOmS1aAvZJ4m6jS3VWreAtcG_x2d6ToSnOF8mdmfrg/exec",
+  "correctAnswers": {
+    "1": "A",
+    "2": "B",
+    "3": "A",
+    "4": "B",
+    "5": "B"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "promptQuestion": "",
+      "leftContentHTML": "<div style='border:2px solid #ffcf65;padding:20px 16px;border-radius:8px;background:#ffcf65;color:#292929;text-align:center;font-size:19px;font-weight:700;line-height:1.4;max-width:340px;margin:auto;'>THIS PRINTER<br>IS OUT OF ORDER<br>USE THE ONE<br>IN THE HALL INSTEAD</div>",
+      "options": [
+        {
+          "letter": "A",
+          "text": "You need to leave this room to print out your documents."
+        },
+        {
+          "letter": "B",
+          "text": "The new printer we have ordered is in the hall."
+        },
+        {
+          "letter": "C",
+          "text": "You can use the printer in the hall if this one isn’t working."
+        }
+      ],
+      "hint": "💡 Chú ý ‘out of order’, ‘instead’ và từ ‘one’. Máy in hiện tại đang ở tình trạng nào? ‘One’ thay cho danh từ nào?"
+    },
+    {
+      "id": 2,
+      "promptQuestion": "",
+      "leftContentHTML": "<div style='border:2px solid #007c86;padding:20px 16px;border-radius:8px;background:#007c86;color:#ffffff;text-align:center;font-size:19px;font-weight:700;line-height:1.4;max-width:340px;margin:auto;'>This month&#x27;s special offer:<br>BUY TWO<br>VIDEO GAMES<br>and get<br>ANOTHER ONE FREE!</div>",
+      "options": [
+        {
+          "letter": "A",
+          "text": "You can buy three video games for the same price as two every month."
+        },
+        {
+          "letter": "B",
+          "text": "You can pay less for three video games this month."
+        },
+        {
+          "letter": "C",
+          "text": "You can get free video games for two months."
+        }
+      ],
+      "hint": "💡 So sánh số trò chơi phải trả tiền với tổng số trò chơi nhận được. Cụm ‘this month’s’ giới hạn thời gian của ưu đãi như thế nào?"
+    },
+    {
+      "id": 3,
+      "promptQuestion": "",
+      "leftContentHTML": "<div style='border:2px solid #21834e;padding:20px 16px;border-radius:8px;background:#21834e;color:#ffffff;text-align:center;font-size:19px;font-weight:700;line-height:1.4;max-width:340px;margin:auto;'>Wait for green light<br>before pressing button<br>to open doors</div>",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Do not press the button until the green light is on."
+        },
+        {
+          "letter": "B",
+          "text": "A green light will turn on when the doors open."
+        },
+        {
+          "letter": "C",
+          "text": "Press to turn on the green light on the doors."
+        }
+      ],
+      "hint": "💡 Xác định hai hành động trong ‘wait for ... before pressing ...’. Đèn xanh xuất hiện trước hay sau khi bấm nút?"
+    },
+    {
+      "id": 4,
+      "promptQuestion": "",
+      "leftContentHTML": "<div style='border:8px solid #4a4a4a;border-radius:18px;background:#f0f3f2;max-width:320px;margin:auto;overflow:hidden;'><div style='background:#285c59;color:#fff;padding:9px 12px;font-size:13px;font-weight:700;'>Messages</div><div style='background:#d9edc9;color:#202820;margin:10px;padding:12px;border-radius:12px;line-height:1.45;'>Gabrielle, Maria said your dad doesn’t need to drive us. Her mum&#x27;s going to give us a lift to the party so I’ll meet you at her place at 8. Emma</div></div>",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Maria's mum will borrow a car to go to the party."
+        },
+        {
+          "letter": "B",
+          "text": "Gabrielle's dad isn't going to drive to the party."
+        },
+        {
+          "letter": "C",
+          "text": "Emma will meet them at Gabrielle's house."
+        }
+      ],
+      "hint": "💡 Xác định người viết, người nhận và người được nhắc đến. ‘Her mum’ và ‘her place’ chỉ ai? Ai sẽ đưa các bạn đến bữa tiệc?"
+    },
+    {
+      "id": 5,
+      "promptQuestion": "",
+      "leftContentHTML": "<div style='border:2px solid #d94f33;padding:20px 16px;border-radius:8px;background:#d94f33;color:#ffffff;text-align:center;font-size:19px;font-weight:700;line-height:1.4;max-width:340px;margin:auto;'>✋<br>NO BICYCLES<br>BEYOND THE YELLOW LINE</div>",
+      "options": [
+        {
+          "letter": "A",
+          "text": "You mustn’t ride your bicycle before reaching the yellow line."
+        },
+        {
+          "letter": "B",
+          "text": "Bicycles are not permitted after you cross the yellow line."
+        },
+        {
+          "letter": "C",
+          "text": "You can’t cycle unless you are beyond the yellow line."
+        }
+      ],
+      "hint": "💡 Chú ý giới từ ‘beyond’ và cụm ‘no bicycles’. Khu vực bị cấm nằm ở phía nào của vạch vàng?"
+    }
+  ],
+  "explanation": [
+    {
+      "q": 1,
+      "ans": "A",
+      "key": "A đúng vì ‘out of order’ = not working (bị hỏng) và ‘use the one in the hall instead’ yêu cầu dùng máy in ở hành lang thay thế. ‘One’ chỉ một máy in khác. B sai vì thông báo không nói máy in mới hay việc đặt mua máy. C sai vì ‘if’ diễn đạt điều kiện giả định, trong khi máy in hiện tại đã được xác nhận là hỏng và người đọc được yêu cầu dùng máy khác."
+    },
+    {
+      "q": 2,
+      "ans": "B",
+      "key": "B đúng vì ‘buy two ... and get another one free’ nghĩa là trả tiền hai trò chơi nhưng nhận ba, nên tổng tiền thấp hơn giá mua cả ba theo giá thông thường. A sai vì ‘every month’ khác ‘this month’s’. C sai vì ‘two’ chỉ số trò chơi phải mua, không phải số tháng; chỉ trò chơi thứ ba được tặng miễn phí khi mua hai trò chơi."
+    },
+    {
+      "q": 3,
+      "ans": "A",
+      "key": "A đúng vì ‘wait for green light before pressing button’ yêu cầu đợi đèn xanh rồi mới bấm nút. ‘Do not ... until ...’ diễn đạt cùng trình tự. B sai vì không nói đèn xanh bật khi cửa mở; đèn xanh phải xuất hiện trước khi bấm nút. C sai vì ‘to open doors’ cho biết mục đích bấm nút là mở cửa, không phải bật đèn xanh."
+    },
+    {
+      "q": 4,
+      "ans": "B",
+      "key": "B đúng vì Emma nói với Gabrielle rằng ‘your dad doesn’t need to drive us’; mẹ Maria sẽ ‘give us a lift’ (chở các bạn đi). Trong ngữ cảnh này, bố Gabrielle không còn là người đưa các bạn đến bữa tiệc. A sai vì không có thông tin mẹ Maria mượn xe. C sai vì ‘her place’ chỉ nhà Maria, không phải nhà Gabrielle."
+    },
+    {
+      "q": 5,
+      "ans": "B",
+      "key": "B đúng vì ‘beyond’ = past/on the other side of (ở phía bên kia) và ‘no bicycles’ = bicycles are not permitted. A sai vì ‘before reaching’ chỉ phía trước khi tới vạch, ngược với ‘beyond’. C sai vì ‘unless’ biến phía bên kia vạch thành nơi được phép đi xe đạp, trái với biển cấm."
+    }
+  ]
+}
