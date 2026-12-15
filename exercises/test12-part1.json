@@ -1,0 +1,142 @@
+{
+  "id": "test12-part1",
+  "partType": "part1",
+  "exerciseName": "Test 12 - Part 1",
+  "webhookUrl": "https://script.google.com/macros/s/AKfycbwriNrQ7B7sLQqb5pOIGkFk8mOsrOmS1aAvZJ4m6jS3VWreAtcG_x2d6ToSnOF8mdmfrg/exec",
+  "correctAnswers": {
+    "1": "B",
+    "2": "B",
+    "3": "A",
+    "4": "C",
+    "5": "B"
+  },
+  "questions": [
+    {
+      "id": 1,
+      "promptQuestion": "",
+      "leftContentHTML": "<div style='border:2px solid #66552f;padding:20px 16px;border-radius:8px;background:#ffcf65;color:#292929;text-align:center;font-size:19px;font-weight:700;line-height:1.4;max-width:340px;margin:auto;'>MAXIMUM WEIGHT<br>NO MORE THAN<br>TWENTY KILOS</div>",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Checked baggage can be more than 20kg."
+        },
+        {
+          "letter": "B",
+          "text": "There is a weight limit of 20kg."
+        },
+        {
+          "letter": "C",
+          "text": "It’s better if the object weighs 20kg."
+        }
+      ],
+      "hint": "💡 ‘Maximum’ và ‘no more than’ chỉ giới hạn, lời khuyên hay cân nặng bắt buộc phải đạt đúng một con số?"
+    },
+    {
+      "id": 2,
+      "promptQuestion": "",
+      "leftContentHTML": "<div style='border:2px solid #69c4e6;padding:20px 16px;border-radius:8px;background:#ffffff;color:#147da5;text-align:center;font-size:19px;font-weight:700;line-height:1.4;max-width:340px;margin:auto;'>THIS TOY<br>IS SUITABLE<br>FOR CHILDREN<br>OVER 36 MONTHS</div>",
+      "options": [
+        {
+          "letter": "A",
+          "text": "You can give this to children younger than three."
+        },
+        {
+          "letter": "B",
+          "text": "It is better to give this to older children."
+        },
+        {
+          "letter": "C",
+          "text": "Children will play with this toy for a long time."
+        }
+      ],
+      "hint": "💡 Đổi 36 tháng sang năm và chú ý ‘over’. Cụm ‘suitable for children’ nói về độ tuổi hay thời gian chơi?"
+    },
+    {
+      "id": 3,
+      "promptQuestion": "",
+      "leftContentHTML": "<div style='border:8px solid #4a4a4a;border-radius:18px;background:#f0f3f2;max-width:320px;margin:auto;overflow:hidden;'><div style='background:#285c59;color:#fff;padding:9px 12px;font-size:13px;font-weight:700;'>Messages</div><div style='background:#d9edc9;color:#202820;margin:10px;padding:12px;border-radius:12px;line-height:1.45;'>Susan.<br>We need to talk urgently about tomorrow&#x27;s maths test!<br>Give me a ring.<br>Steve</div></div>",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Susan has to contact Steve soon."
+        },
+        {
+          "letter": "B",
+          "text": "Steve expects to call Susan soon."
+        },
+        {
+          "letter": "C",
+          "text": "Susan needs to talk to Steve tomorrow."
+        }
+      ],
+      "hint": "💡 Xác định người gửi và người nhận. ‘Give me a ring’ là yêu cầu ai làm gì? ‘Tomorrow’s’ bổ nghĩa cho từ nào?"
+    },
+    {
+      "id": 4,
+      "promptQuestion": "",
+      "leftContentHTML": "<div style='border:2px solid #d94436;padding:20px 16px;border-radius:8px;background:#d94436;color:#ffffff;text-align:center;font-size:19px;font-weight:700;line-height:1.4;max-width:340px;margin:auto;'>SCHOOL DANCE GROUP<br>Membership forms<br>available from the school<br>office until Friday</div>",
+      "options": [
+        {
+          "letter": "A",
+          "text": "You must get your form before Friday."
+        },
+        {
+          "letter": "B",
+          "text": "You should get your form on Friday."
+        },
+        {
+          "letter": "C",
+          "text": "You won't be able to get your form after Friday."
+        }
+      ],
+      "hint": "💡 So sánh ‘until Friday’, ‘before Friday’ và ‘after Friday’. Thông báo đang cho biết ngày nhận đơn bắt buộc hay mốc kết thúc việc phát đơn?"
+    },
+    {
+      "id": 5,
+      "promptQuestion": "Ask Mr O'Donnell if...",
+      "leftContentHTML": "<div style='border:2px solid #a88659;padding:20px 16px;border-radius:8px;background:#fffdf6;color:#343434;text-align:center;font-size:19px;font-weight:700;line-height:1.4;max-width:340px;margin:auto;'>A smartphone was found<br>in the library<br>on Tuesday morning.<br>To have it back,<br>speak to Mr O’Donnell.</div>",
+      "options": [
+        {
+          "letter": "A",
+          "text": "you want to speak on the phone in the library."
+        },
+        {
+          "letter": "B",
+          "text": "you have lost a smartphone."
+        },
+        {
+          "letter": "C",
+          "text": "you have found a smartphone."
+        }
+      ],
+      "hint": "💡 Chú ý cấu trúc bị động ‘was found’ và cụm ‘to have it back’. Người cần gặp thầy O’Donnell muốn nhận lại vật gì?"
+    }
+  ],
+  "explanation": [
+    {
+      "q": 1,
+      "ans": "B",
+      "key": "B đúng vì ‘maximum weight’ và ‘no more than twenty kilos’ đều chỉ giới hạn cân nặng tối đa 20kg; cân nặng có thể bằng hoặc thấp hơn mức này. A sai vì ‘more than 20kg’ vượt giới hạn. C sai vì biển không khuyên đồ vật nên nặng đúng 20kg, mà đặt ra mức tối đa."
+    },
+    {
+      "q": 2,
+      "ans": "B",
+      "key": "B đúng vì ‘suitable for children over 36 months’ nghĩa là đồ chơi phù hợp với trẻ trên 3 tuổi; ‘older children’ phù hợp với nhóm tuổi này. A sai vì ‘younger than three’ chỉ trẻ dưới 3 tuổi, trái với ‘over 36 months’. C sai vì 36 tháng nói về tuổi của trẻ, không phải thời gian trẻ sẽ chơi với đồ chơi."
+    },
+    {
+      "q": 3,
+      "ans": "A",
+      "key": "A đúng vì Steve yêu cầu Susan ‘Give me a ring’ (gọi điện cho tôi) và nói cần trao đổi ‘urgently’ (gấp), nên Susan cần liên hệ Steve sớm. B sai vì người được yêu cầu gọi là Susan, không phải Steve. C sai vì ‘tomorrow’s’ bổ nghĩa cho ‘maths test’; ngày mai là ngày kiểm tra, không phải thời điểm hai bạn cần nói chuyện."
+    },
+    {
+      "q": 4,
+      "ans": "C",
+      "key": "C đúng vì ‘available ... until Friday’ cho biết đơn đăng ký có sẵn đến thứ Sáu; sau mốc đó sẽ không còn lấy được đơn theo thông báo. A sai vì ‘before Friday’ loại trừ thứ Sáu, trong khi thông báo cho phép lấy đến thứ Sáu. B sai vì không bắt buộc hay khuyên học sinh phải lấy đúng thứ Sáu; có thể lấy sớm hơn."
+    },
+    {
+      "q": 5,
+      "ans": "B",
+      "key": "B đúng vì ‘a smartphone was found’ cho biết một điện thoại đã được tìm thấy; ‘to have it back’ nghĩa là để nhận lại điện thoại. Do đó người làm mất điện thoại cần gặp thầy O’Donnell. A sai vì ‘speak to Mr O’Donnell’ là nói chuyện với thầy, không phải gọi điện trong thư viện. C sai vì điện thoại đã được tìm thấy; thông báo hướng đến người làm mất, không phải người tìm thấy."
+    }
+  ]
+}
