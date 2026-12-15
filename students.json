@@ -1,108 +1,137 @@
 [
   {
-    "code": "72001ND",
-    "name": "Chu Ngọc Diệp"
+    "code": "C260158TK",
+    "name": "Ôn Trấn Khải",
+    "nickname": "Rexy"
   },
   {
-    "code": "72002HD",
-    "name": "Nguyễn Hải Đăng"
+    "code": "C260159DT",
+    "name": "Nguyễn Đắc Thành",
+    "nickname": "Tommy"
   },
   {
-    "code": "72003VA",
-    "name": "Nguyễn Vũ An"
+    "code": "C260160VA",
+    "name": "Nguyễn Vũ An",
+    "nickname": "Patrick"
   },
   {
-    "code": "72004VA",
-    "name": "Nguyễn Mai Vi Anh"
+    "code": "C260161HA",
+    "name": "Cao Hải Anh",
+    "nickname": "Alex"
   },
   {
-    "code": "72005HA",
-    "name": "Cao Hải Anh"
+    "code": "C260162VA",
+    "name": "Nguyễn Mai Vi Anh",
+    "nickname": "Lisa"
   },
   {
-    "code": "72006DN",
-    "name": "Phạm Đăng Nguyên"
+    "code": "C260163HD",
+    "name": "Lê Hiểu Di",
+    "nickname": "Daisy"
   },
   {
-    "code": "72007HD",
-    "name": "Lê Hiểu Di"
+    "code": "C260164ND",
+    "name": "Chu Ngọc Diệp",
+    "nickname": "Mary"
   },
   {
-    "code": "72008KD",
-    "name": "La Khả Doanh"
+    "code": "C260165HD",
+    "name": "Nguyễn Hải Đăng",
+    "nickname": "Bum"
   },
   {
-    "code": "72009CK",
-    "name": "Lê Huỳnh Chí Kiên"
+    "code": "C260166DN",
+    "name": "Phạm Đăng Nguyên",
+    "nickname": "Johnny"
   },
   {
-    "code": "72010MN",
-    "name": "Cao Hoàng Minh Nhật"
+    "code": "C260167KD",
+    "name": "Lương Khả Di",
+    "nickname": "Sofia"
   },
   {
-    "code": "72011HD",
-    "name": "Phạm Hải Đăng"
+    "code": "C260168KD",
+    "name": "La Khả Doanh",
+    "nickname": "Dolly"
   },
   {
-    "code": "72012MU",
-    "name": "Trương Tuệ Minh Uyên"
+    "code": "C260169HD",
+    "name": "Phạm Hải Đăng",
+    "nickname": "David 1"
   },
   {
-    "code": "72013NT",
-    "name": "Nguyễn Ngọc Tâm"
+    "code": "C260170CK",
+    "name": "Lê Huỳnh Chí Kiên",
+    "nickname": "David 2"
   },
   {
-    "code": "72014KD",
-    "name": "Lương Khả Di"
+    "code": "C260171NT",
+    "name": "Nguyễn Ngọc Tâm",
+    "nickname": "Tom"
   },
   {
-    "code": "72015BT",
-    "name": "Nguyễn Ngọc Bảo Trân"
+    "code": "C260172BT",
+    "name": "Nguyễn Ngọc Bảo Trân",
+    "nickname": "Tina"
   },
   {
-    "code": "72016TV",
-    "name": "Diệp Tịnh Văn"
+    "code": "C260173MU",
+    "name": "Trương Tuệ Minh Uyên",
+    "nickname": "Cherry 1"
   },
   {
-    "code": "72017TA",
-    "name": "Nguyễn Hoàng Thiên Ân"
+    "code": "C260174MN",
+    "name": "Cao Hoàng Minh Nhật",
+    "nickname": "Sunny"
   },
   {
-    "code": "72018TC",
-    "name": "Lê Thảo Chi"
+    "code": "C260175TA",
+    "name": "Nguyễn Hoàng Thiên Ân",
+    "nickname": "John"
   },
   {
-    "code": "72019VK",
-    "name": "Nguyễn Việt Khang"
+    "code": "C260176TC",
+    "name": "Lê Thảo Chi",
+    "nickname": "Cherry 2"
   },
   {
-    "code": "72020KN",
-    "name": "Nguyễn Khôi Nguyên"
+    "code": "C260177CH",
+    "name": "Lê Công Hậu",
+    "nickname": "Onion"
   },
   {
-    "code": "72021MT",
-    "name": "Phan Võ Mỹ Tâm"
+    "code": "C260178VK",
+    "name": "Nguyễn Việt Khang",
+    "nickname": "Karl"
   },
   {
-    "code": "72022CH",
-    "name": "Lê Công Hậu"
+    "code": "C260179DK",
+    "name": "Nguyễn Đức Đăng Khoa",
+    "nickname": "Kenneth"
   },
   {
-    "code": "72023NM",
-    "name": "Lê Hữu Nhật Minh"
+    "code": "C260180TK",
+    "name": "Từ Nguyễn Trung Kiên",
+    "nickname": "Cheese"
   },
   {
-    "code": "72024DK",
-    "name": "Nguyễn Đức Đăng Khoa"
+    "code": "C260181NM",
+    "name": "Lê Hữu Nhật Minh",
+    "nickname": "Peter"
   },
   {
-    "code": "72025TK",
-    "name": "Từ Nguyễn Trung Kiên"
+    "code": "C260182KN",
+    "name": "Nguyễn Khôi Nguyên",
+    "nickname": "Tony"
   },
-  {"code": "62026TK",
-    "name": "Ôn Trấn Khải"
+  {
+    "code": "C260183MT",
+    "name": "Phan Võ Mỹ Tâm",
+    "nickname": "Amy"
   },
-  {"code": "62027DT",
-    "name": "Nguyễn Đắc Thành"
+  {
+    "code": "C260184TV",
+    "name": "Diệp Tịnh Văn",
+    "nickname": "Anna"
   }
 ]
