@@ -13,7 +13,6 @@
      webhookUrl: "https://script.google.com/macros/s/.../exec",
 
      // --- Mã đăng nhập ---
-     studentCode: "72PETRB",
 
      // --- Cấu hình theme (tuỳ chọn) ---
      theme: {
@@ -94,7 +93,6 @@
   PETEngine.init = function (config) {
     cfg = Object.assign(
       {
-        studentCode: "72PETRB",
         highlightScope: "full",
         spamThresholdSeconds: 1.5,
         checkDuplicates: false,
