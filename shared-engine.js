@@ -14,8 +14,6 @@
 
      // --- Mã đăng nhập ---
      studentCode: "72PETRB",
-     teacherName: "GVPET72",
-     teacherCode: "72GRADEBPET",
 
      // --- Cấu hình theme (tuỳ chọn) ---
      theme: {
@@ -76,8 +74,7 @@
   let cfg = null;
   let studentName = "";
   let studentCodeUsed = "";
-  let studentRoster = null; // Map<code, name>, nạp 1 lần từ students.json
-  let rosterLoadPromise = null;
+  let loginInProgress = false;
   let isTeacher = false;
   let startTime = null;
   let attemptCount = 0;
@@ -98,8 +95,6 @@
     cfg = Object.assign(
       {
         studentCode: "72PETRB",
-        teacherName: "GVPET72",
-        teacherCode: "72GRADEBPET",
         highlightScope: "full",
         spamThresholdSeconds: 1.5,
         checkDuplicates: false,
@@ -112,87 +107,23 @@
     wireAntiCopy();
     wireTabSwitchCounter();
     wireHighlightListener();
-    rosterLoadPromise = loadRoster(); // bắt đầu nạp ngay, không chờ, để lúc bấm nút đã có sẵn
 
     // Trạng thái nút nộp bài ban đầu
     validateAnswersState();
   };
 
   // ---------------------------------------------------------------------
-  // DANH SÁCH MÃ HỌC SINH (students.json — dùng chung cho toàn hệ Reading)
+  // XÁC THỰC HỌC SINH — tra trực tiếp trên Google Sheet (tab "Mã HS - Mã lớp")
+  // qua Apps Script, KHÔNG còn tải danh sách học sinh về trình duyệt / GitHub.
+  // Trả về: { ok:true, name } | { ok:false, reason:"not_found"|"wrong_class" } | throw nếu lỗi mạng
   // ---------------------------------------------------------------------
-  async function loadRoster() {
-    try {
-      const res = await fetch("students.json");
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      const list = await res.json();
-      studentRoster = new Map(list.map(s => [String(s.code).toUpperCase(), s.name]));
-    } catch (err) {
-      console.warn("Không tải được students.json — đăng nhập bằng mã học sinh sẽ không hoạt động.", err);
-      studentRoster = new Map();
-    }
+  async function verifyStudentLogin(code, classCode) {
+    const url = `${cfg.webhookUrl}?action=login&studentCode=${encodeURIComponent(code)}&classCode=${encodeURIComponent(classCode)}`;
+    const res = await fetch(url);
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    return await res.json();
   }
 
-  // ---------------------------------------------------------------------
-  // THEME
-  // ---------------------------------------------------------------------
-  function applyTheme(theme) {
-    const root = document.documentElement.style;
-    if (theme.primary) root.setProperty("--primary", theme.primary);
-    if (theme.primaryLight) root.setProperty("--primary-light", theme.primaryLight);
-    if (theme.accent) root.setProperty("--accent", theme.accent);
-    if (theme.bgMain) root.setProperty("--bg-main", theme.bgMain);
-    if (theme.borderColor) root.setProperty("--border-color", theme.borderColor);
-
-    const avatarEl = document.getElementById("loginAvatarImg");
-    if (avatarEl && theme.avatarImg) avatarEl.src = theme.avatarImg;
-
-    const titleEl = document.getElementById("appTitle");
-    if (titleEl && theme.titleEmoji && cfg.exerciseName) {
-      titleEl.textContent = theme.titleEmoji + " " + cfg.exerciseName;
-    }
-  }
-
-  // ---------------------------------------------------------------------
-  // ANTI-COPY (giống nhau tuyệt đối ở mọi Part)
-  // ---------------------------------------------------------------------
-  function wireAntiCopy() {
-    document.addEventListener("copy", function (e) {
-      if (antiCheatBypassed) return;
-      e.preventDefault();
-      if (e.clipboardData) e.clipboardData.setData("text/plain", "");
-      alert("⚠️ Hệ thống đã khóa chức năng Sao Chép (Copy)!");
-    });
-    document.addEventListener("cut", function (e) { if (!antiCheatBypassed) e.preventDefault(); });
-    document.addEventListener("contextmenu", function (e) { if (!antiCheatBypassed) e.preventDefault(); });
-    document.addEventListener("dragstart", function (e) { if (!antiCheatBypassed) e.preventDefault(); });
-    document.addEventListener("keydown", function (e) {
-      if (antiCheatBypassed) return;
-      if ((e.ctrlKey || e.metaKey) && ["c", "C", "x", "X", "p", "P"].includes(e.key)) {
-        e.preventDefault();
-        alert("⚠️ Thao tác sao chép / in ấn bị cấm!");
-      }
-    });
-  }
-
-  // ---------------------------------------------------------------------
-  // TAB-SWITCH COUNTER
-  // ---------------------------------------------------------------------
-  function wireTabSwitchCounter() {
-    document.addEventListener("visibilitychange", function () {
-      if (document.hidden && !antiCheatBypassed) {
-        tabSwitchCount++;
-        updateTabBadge();
-      }
-    });
-  }
-
-  function updateTabBadge() {
-    const badge = document.getElementById("tabBadge");
-    if (badge) badge.textContent = `Chuyển tab: ${tabSwitchCount} lần`;
-  }
-
-  // ---------------------------------------------------------------------
   // LOGIN
   // ---------------------------------------------------------------------
   PETEngine.startExercise = async function () {
@@ -203,40 +134,49 @@
 
     if (!codeFieldRaw) { alert("Vui lòng nhập Mã học sinh!"); return; }
 
-    // --- Giáo viên: đăng nhập KHÔNG đổi gì, vẫn dùng đúng tên/mã cố định như cũ ---
-    if (codeFieldRaw === cfg.teacherName && accessCodeInput === cfg.teacherCode) {
+    // --- Học sinh: kiểm tra (mã học sinh + mã lớp) trực tiếp trên Google Sheet ---
+    if (loginInProgress) return;
+    loginInProgress = true;
+    const startBtn = document.querySelector("#loginScreen .btn-start");
+    const startBtnText = startBtn ? startBtn.textContent : "";
+    if (startBtn) { startBtn.disabled = true; startBtn.textContent = "Đang kiểm tra..."; }
+
+    let result;
+    try {
+      result = await verifyStudentLogin(codeFieldRaw, accessCodeInput);
+    } catch (err) {
+      console.warn("Lỗi kiểm tra đăng nhập:", err);
+      result = { ok: false, reason: "network" };
+    } finally {
+      loginInProgress = false;
+      if (startBtn) { startBtn.disabled = false; startBtn.textContent = startBtnText; }
+    }
+
+    if (!result || !result.ok) {
+      const reason = result && result.reason;
+      const msg = reason === "not_found"
+        ? "Mã học sinh không có trong danh sách lớp. Kiểm tra lại hoặc hỏi giáo viên."
+        : reason === "wrong_class"
+          ? "Mã lớp không đúng với mã học sinh này. Kiểm tra lại hoặc hỏi giáo viên."
+          : "Không kết nối được để kiểm tra đăng nhập. Kiểm tra mạng rồi thử lại.";
+      if (reason === "not_found" && errEl) errEl.textContent = msg; else alert(msg);
+      return;
+    }
+
+    const normalizedCode = codeFieldRaw.toUpperCase();
+    if (result.teacher) {
+      // Mã giáo viên (tab "Mã GV" trên Google Sheet): bypass anti-cheat, có thanh công cụ QA
       isTeacher = true;
-      antiCheatBypassed = true; // Giáo viên đăng nhập -> tự động bypass toàn bộ anti-cheat/spam
-      studentName = "Giáo viên (QA)";
-      studentCodeUsed = codeFieldRaw;
+      antiCheatBypassed = true;
+      studentName = result.name || "Giáo viên (QA)";
+      studentCodeUsed = normalizedCode;
       const toolbar = document.getElementById("teacherToolbar");
       if (toolbar) toolbar.style.display = "flex";
       finishLogin();
       return;
     }
-
-    // --- Học sinh: bắt buộc đúng mã xác nhận bài tập trước ---
-    if (accessCodeInput !== cfg.studentCode) {
-      alert("Mã xác nhận bài tập không đúng!");
-      return;
-    }
-
-    // --- Tra mã học sinh trong danh sách lớp (students.json) ---
-    if (rosterLoadPromise) await rosterLoadPromise; // đảm bảo đã nạp xong roster
-    const normalizedCode = codeFieldRaw.toUpperCase();
-    const matchedName = studentRoster ? studentRoster.get(normalizedCode) : undefined;
-
-    if (!matchedName) {
-      if (errEl) {
-        errEl.textContent = "Mã học sinh không có trong danh sách lớp. Kiểm tra lại hoặc hỏi giáo viên.";
-      } else {
-        alert("Mã học sinh không có trong danh sách lớp. Kiểm tra lại hoặc hỏi giáo viên.");
-      }
-      return;
-    }
-
     isTeacher = false;
-    studentName = matchedName;
+    studentName = result.name;
     studentCodeUsed = normalizedCode;
     finishLogin();
   };
