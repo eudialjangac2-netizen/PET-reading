@@ -123,6 +123,65 @@
     if (!res.ok) throw new Error("HTTP " + res.status);
     return await res.json();
   }
+  // ---------------------------------------------------------------------
+  // THEME
+  // ---------------------------------------------------------------------
+  function applyTheme(theme) {
+    const root = document.documentElement.style;
+    if (theme.primary) root.setProperty("--primary", theme.primary);
+    if (theme.primaryLight) root.setProperty("--primary-light", theme.primaryLight);
+    if (theme.accent) root.setProperty("--accent", theme.accent);
+    if (theme.bgMain) root.setProperty("--bg-main", theme.bgMain);
+    if (theme.borderColor) root.setProperty("--border-color", theme.borderColor);
+
+    const avatarEl = document.getElementById("loginAvatarImg");
+    if (avatarEl && theme.avatarImg) avatarEl.src = theme.avatarImg;
+
+    const titleEl = document.getElementById("appTitle");
+    if (titleEl && theme.titleEmoji && cfg.exerciseName) {
+      titleEl.textContent = theme.titleEmoji + " " + cfg.exerciseName;
+    }
+  }
+
+  // ---------------------------------------------------------------------
+  // ANTI-COPY (giống nhau tuyệt đối ở mọi Part)
+  // ---------------------------------------------------------------------
+  function wireAntiCopy() {
+    document.addEventListener("copy", function (e) {
+      if (antiCheatBypassed) return;
+      e.preventDefault();
+      if (e.clipboardData) e.clipboardData.setData("text/plain", "");
+      alert("⚠️ Hệ thống đã khóa chức năng Sao Chép (Copy)!");
+    });
+    document.addEventListener("cut", function (e) { if (!antiCheatBypassed) e.preventDefault(); });
+    document.addEventListener("contextmenu", function (e) { if (!antiCheatBypassed) e.preventDefault(); });
+    document.addEventListener("dragstart", function (e) { if (!antiCheatBypassed) e.preventDefault(); });
+    document.addEventListener("keydown", function (e) {
+      if (antiCheatBypassed) return;
+      if ((e.ctrlKey || e.metaKey) && ["c", "C", "x", "X", "p", "P"].includes(e.key)) {
+        e.preventDefault();
+        alert("⚠️ Thao tác sao chép / in ấn bị cấm!");
+      }
+    });
+  }
+
+  // ---------------------------------------------------------------------
+  // TAB-SWITCH COUNTER
+  // ---------------------------------------------------------------------
+  function wireTabSwitchCounter() {
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden && !antiCheatBypassed) {
+        tabSwitchCount++;
+        updateTabBadge();
+      }
+    });
+  }
+
+  function updateTabBadge() {
+    const badge = document.getElementById("tabBadge");
+    if (badge) badge.textContent = `Chuyển tab: ${tabSwitchCount} lần`;
+  }
+
 
   // LOGIN
   // ---------------------------------------------------------------------
