@@ -6,10 +6,7 @@
 
   const FullTest = {};
 
-  const STUDENT_CODE = "72PETRB";
-  const TEACHER_NAME = "GVPET72";
-  const TEACHER_CODE = "72GRADEBPET";
-  const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwmlRkCIWfxBoEHL2QsJiRW1tbK8U5zfjprpUcDOKieNkPkgjTXlTYgh-ES7KqitOQI/exec";
+  const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwriNrQ7B7sLQqb5pOIGkFk8mOsrOmS1aAvZJ4m6jS3VWreAtcG_x2d6ToSnOF8mdmfrg/exec";
 
   // Bảng quy đổi CHÍNH THỨC Cambridge PET Reading (0-32 câu đúng -> PET Score /170)
   // Chỉ áp dụng khi Full Test có ĐỦ 32 câu (tức đủ cả 6 Part) — nếu chọn ít hơn,
@@ -37,7 +34,7 @@
   let markedSet = new Set();
   let activeTabIndex = 0;
 
-  let studentRoster = null;
+  let loginInProgress = false;
   let studentName = "";
   let studentCodeUsed = "";
   let isTeacher = false;
@@ -66,8 +63,7 @@
     wireAntiCopy();
     wireTabSwitchCounter();
 
-    const [rosterList, loadedExercises] = await Promise.all([loadRoster(), loadExercises()]);
-    studentRoster = rosterList;
+    const loadedExercises = await loadExercises();
     exercises = loadedExercises;
 
     if (exercises.length === 0) {
@@ -82,16 +78,12 @@
     wirePalette();
   }
 
-  async function loadRoster() {
-    try {
-      const res = await fetch("students.json");
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      const list = await res.json();
-      return new Map(list.map(s => [String(s.code).toUpperCase(), s.name]));
-    } catch (err) {
-      console.warn("Không tải được students.json", err);
-      return new Map();
-    }
+  // Xác thực học sinh trực tiếp trên Google Sheet (tab "Mã HS - Mã lớp") qua Apps Script
+  async function verifyStudentLogin(code, classCode) {
+    const url = `${WEBHOOK_URL}?action=login&studentCode=${encodeURIComponent(code)}&classCode=${encodeURIComponent(classCode)}`;
+    const res = await fetch(url);
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    return await res.json();
   }
 
   async function loadExercises() {
@@ -143,7 +135,7 @@
     document.getElementById("ftStartBtn").addEventListener("click", handleLogin);
   }
 
-  function handleLogin() {
+  async function handleLogin() {
     const codeInput = (document.getElementById("ftStudentCode").value || "").trim();
     const accessInput = (document.getElementById("ftAccessCode").value || "").trim();
     const errEl = document.getElementById("ftLoginErr");
@@ -151,31 +143,48 @@
 
     if (!codeInput) { alert("Vui lòng nhập Mã học sinh!"); return; }
 
-    if (codeInput === TEACHER_NAME && accessInput === TEACHER_CODE) {
+    if (loginInProgress) return;
+    loginInProgress = true;
+    const startBtn = document.getElementById("ftStartBtn");
+    const startBtnText = startBtn.textContent;
+    startBtn.disabled = true; startBtn.textContent = "Đang kiểm tra...";
+
+    let result;
+    try {
+      result = await verifyStudentLogin(codeInput, accessInput);
+    } catch (err) {
+      console.warn("Lỗi kiểm tra đăng nhập:", err);
+      result = { ok: false, reason: "network" };
+    } finally {
+      loginInProgress = false;
+      startBtn.disabled = false; startBtn.textContent = startBtnText;
+    }
+
+    if (!result || !result.ok) {
+      const reason = result && result.reason;
+      if (reason === "not_found") {
+        errEl.textContent = "Mã học sinh không có trong danh sách lớp. Kiểm tra lại hoặc hỏi giáo viên.";
+      } else if (reason === "wrong_class") {
+        alert("Mã lớp không đúng với mã học sinh này. Kiểm tra lại hoặc hỏi giáo viên.");
+      } else {
+        alert("Không kết nối được để kiểm tra đăng nhập. Kiểm tra mạng rồi thử lại.");
+      }
+      return;
+    }
+
+    studentCodeUsed = codeInput.toUpperCase();
+    if (result.teacher) {
+      // Mã giáo viên (tab "Mã GV" trên Google Sheet)
       isTeacher = true;
       antiCheatBypassed = true;
-      studentName = "Giáo viên (QA)";
-      studentCodeUsed = codeInput;
+      studentName = result.name || "Giáo viên (QA)";
       document.getElementById("ftTeacherBar").style.display = "flex";
       document.getElementById("ftPaletteToggle").style.display = "flex";
       startApp();
       return;
     }
-
-    if (accessInput !== STUDENT_CODE) {
-      alert("Mã xác nhận bài tập không đúng!");
-      return;
-    }
-
-    const matchedName = studentRoster ? studentRoster.get(codeInput.toUpperCase()) : undefined;
-    if (!matchedName) {
-      errEl.textContent = "Mã học sinh không có trong danh sách lớp. Kiểm tra lại hoặc hỏi giáo viên.";
-      return;
-    }
-
     isTeacher = false;
-    studentName = matchedName;
-    studentCodeUsed = codeInput.toUpperCase();
+    studentName = result.name;
     document.getElementById("ftPaletteToggle").style.display = "flex";
     startApp();
   }
